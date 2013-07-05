@@ -24,7 +24,7 @@ empty=C:\WINDOWS\System32\shell32.dll,31
 
 [Control Panel\Colors]
 ActiveTitle=10 36 106
-Background=166 202 240
+Background=58 110 165
 Hilight=10 36 106
 HilightText=255 255 255
 TitleText=255 255 255
@@ -52,7 +52,7 @@ GradientActiveTitle=166 202 240
 GradientInactiveTitle=192 192 192
 ButtonAlternateFace=181 181 181
 HotTrackingColor=0 0 128
-MenuHilight=10 36 106
+MenuHilight=210 210 255
 MenuBar=212 208 200
 
 
@@ -76,7 +76,7 @@ DefaultValue.MUI=@themeui.dll,-2043
 Link=
 
 [Control Panel\Desktop]
-Wallpaper=\\boris\applications\backgrounds\itadminwpaper.bmp
+Wallpaper=(None)
 TileWallpaper=0
 WallpaperStyle=2
 Pattern=

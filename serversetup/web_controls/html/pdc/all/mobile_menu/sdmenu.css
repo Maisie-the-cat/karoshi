@@ -1,5 +1,6 @@
 div.sdmenu {
-	position:absolute;
+	margin-left: auto ;
+	margin-right: auto ;
         top: 5px;
         left: 5px;
 	width: 300px;
@@ -48,7 +49,8 @@ div.sdmenu div a:hover {
 }
 
 #mobileactionbox {
-        position:absolute;
+	margin-left: auto ;
+	margin-right: auto ;
 	background-color: #EEEEEE;
 	color: #525252;
 	font-family: Arial, sans-serif;
@@ -64,7 +66,8 @@ div.sdmenu div a:hover {
 }
 
 #mobileactionbox2 {
-        position:absolute;
+	margin-left: auto ;
+	margin-right: auto ;
 	background-color: #EEEEEE;
 	color: #525252;
 	font-family: Arial, sans-serif;
@@ -80,7 +83,8 @@ div.sdmenu div a:hover {
 }
 
 #mobileactionbox3 {
-        position:absolute;
+	margin-left: auto ;
+	margin-right: auto ;
 	background-color: #EEEEEE;
 	color: #525252;
 	font-family: Arial, sans-serif;
@@ -96,7 +100,8 @@ div.sdmenu div a:hover {
 }
 
 #mobileactionbox4 {
-        position:absolute;
+	margin-left: auto ;
+	margin-right: auto ;
 	background-color: #EEEEEE;
 	color: #525252;
 	font-family: Arial, sans-serif;

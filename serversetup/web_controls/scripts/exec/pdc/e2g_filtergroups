@@ -90,9 +90,11 @@ TABLECLASS=standard
 WIDTH1=180
 WIDTH2=200
 WIDTH3=180
-WIDTH4=180
+WIDTH4=210
 WIDTH5=90
 WIDTH6=300
+WIDTH7=402
+WIDTH8=75
 ICON1=/images/submenus/internet/remove_group.png
 ICON2=/images/submenus/internet/allowed_sites.png
 ICON3=/images/submenus/internet/banned_sites.png
@@ -107,6 +109,8 @@ then
 	WIDTH4=150
 	WIDTH5=180
 	WIDTH6=130
+	WIDTH7=180
+	WIDTH8=70
 	ICON1=/images/submenus/internet/remove_groupm.png
 	ICON2=/images/submenus/internet/allowed_sitesm.png
 	ICON3=/images/submenus/internet/banned_sitesm.png
@@ -309,37 +313,46 @@ echo '<td style="vertical-align: top;"><a class="info" target="_blank" href="htt
 
 #Show existing filtergroups
 
-echo '<table class="'$TABLECLASS'" style="text-align: left;" border="0" cellpadding="2" cellspacing="2">'
-[ $MOBILE = no ] && echo '<tr><td style="width: 40px;"><b>'$"Name"'</b></td><td style="width: 140px;"><b>'$"Description"'</b></td><td style="width: 120px;"><b>'$"Assigned Groups"'</b></td></tr>'
+echo '<table id="myTable" class="tablesorter" style="text-align: left;" border="0" cellpadding="2" cellspacing="2">
+<thead><tr><th style="width: 50px;"><b>'$"Name"'</b></th>'
+if [ $MOBILE = no ]
+then
+	echo '<th style="width: 150px;"><b>'$"Description"'</b></th><th style="width: 130px;"><b>'$"Assigned Groups"'</b></th>'
+fi
+echo '<th></th><th></th></tr></thead><tbody>'
 
 for FILTERGROUPS in /etc/e2guardian/lists/filtergroups/*
 do
 	FILTERGROUP=`basename "$FILTERGROUPS"`
 	source /etc/e2guardian/lists/filtergroups/"$FILTERGROUP"/details
 	echo "<tr><td style=\"height: 40px;\" valign=\"top\">$FILTERGROUP</td>" 
-	[ "$MOBILE" = no ] && echo "<td valign=\"top\">$FILTERDESC</td>" 
-	echo "<td valign=\"top\">"
-
-	#Get list of assigned groups
-
-	if [ "$FILTERGROUP" = f1 ]
+	if [ "$MOBILE" = no ]
 	then
-		echo $"Default Filter Group"
-	else
-		if [ -d /etc/e2guardian/lists/filtergroups/"$FILTERGROUP"/assigned_groups ]
+		echo "<td valign=\"top\">$FILTERDESC</td>" 
+		echo '<td valign="top">'
+
+		#Get list of assigned groups
+
+		if [ "$FILTERGROUP" = f1 ]
 		then
-			for ASSIGNEDGROUPS in /etc/e2guardian/lists/filtergroups/"$FILTERGROUP"/assigned_groups/*
-			do
-				ASSIGNEDGROUP=`basename "$ASSIGNEDGROUPS"`
-				echo "$ASSIGNEDGROUP""<br>"
-			done
+			echo $"Default Filter Group"
+		else
+			if [ -d /etc/e2guardian/lists/filtergroups/"$FILTERGROUP"/assigned_groups ]
+			then
+				for ASSIGNEDGROUPS in /etc/e2guardian/lists/filtergroups/"$FILTERGROUP"/assigned_groups/*
+				do
+					ASSIGNEDGROUP=`basename "$ASSIGNEDGROUPS"`
+					echo "$ASSIGNEDGROUP""<br>"
+				done
+			fi
 		fi
+		echo '</td>'
 	fi
 	#Show actions for the filter groups
-	echo '<td style="vertical-align: top;"><input name="_ACTION_editfiltergroup_FILTERNAME_'$FILTERGROUP'_" type="submit" class="button" value='$"Edit Filter Group"'"></td><td style="vertical-align: top;">'
+	echo '<td style="vertical-align: top;"><input name="_ACTION_editfiltergroup_FILTERNAME_'$FILTERGROUP'_" type="submit" class="button" value='$"Edit Filter Group"'></td><td style="vertical-align: top;">'
 	if [ "$FILTERGROUP" != f1 ]
 	then
-		echo '<input name="_ACTION_deletefiltergroup_FILTERNAME_'$FILTERGROUP'_" type="submit" class="button" value='$"Delete Filter Group"'">'
+		echo '<input name="_ACTION_deletefiltergroup_FILTERNAME_'$FILTERGROUP'_" type="submit" class="button" value='$"Delete Filter Group"'>'
 	fi
 	echo "</td></tr>"
 done
@@ -500,8 +513,8 @@ echo '<form name="myform" action="e2g_filtergroups.cgi" method="post"><input typ
 #Show option to edit banned site lists and part banned site lists
 echo '</form><form name="myform" action="e2g_filtergroups.cgi" method="post">
 <input type="hidden" name="_FILTERNAME_" value="'$FILTERNAME'">
-<table class="'$TABLECLASS'" style="text-align: left;" border="0" cellpadding="2" cellspacing="2"><tbody>
-<tr><td style="width: '$WIDTH3'px;"><b>'$"Filter Group Options"'</b></td><td><b>'$"Edit"'</b></td></tr>
+<table id="myTable" class="tablesorter" style="text-align: left;" border="0" cellpadding="2" cellspacing="2"><thead>
+<tr><th style="width: '$WIDTH7'px;"><b>'$"Filter Group Options"'</b></th><th style="width: '$WIDTH8'px;"><b>'$"Edit"'</b></th></tr></thead><tbody>
 <tr><td>'$"Custom Allowed Sites"'</td><td style="vertical-align: top;">
 <a class="info" href="javascript:void(0)"><input name="_ACTION_viewcustomsites_FILTERDATA_allowed_" type="image" class="images" src="'$ICON4'" value=""><span>'$"Edit"'<br>'$"Custom Allowed Sites"'</span></a>
 </td></tr>
@@ -531,7 +544,7 @@ then
 	#Show option to add in a group
 	echo "<input type=\"hidden\" name=\"_FILTERNAME_\" value=\"$FILTERNAME\"><input type=\"hidden\" name=\"_ACTION_\" value=\"reallyaddgroup\">"
 	echo '<b>'$"Add User Group"'</b><br><table class="'$TABLECLASS'" style="text-align: left;" border="0" cellpadding="2" cellspacing="2">
-	<tr><td style="width: '$WIDTH1'"px";">'$"Group"'</td><td>'
+	<tr><td style="width: '$WIDTH1'px;">'$"Group"'</td><td>'
 
 	/opt/karoshi/web_controls/group_dropdown_list | sed 's/_GROUP_/_FILTERDATA_/g' | sed 's/style="width: 200px;">/style="width: '$WIDTH2'px;">/g'
 
@@ -543,7 +556,7 @@ then
 	#Show any existing groups that have been assigned.
 	if [ -d /etc/e2guardian/lists/filtergroups/$FILTERNAME/assigned_groups ]
 	then
-		echo '<table class="'$TABLECLASS'" style="text-align: left;" border="0" cellpadding="2" cellspacing="2"><tr><td style="width: '$WIDTH3'px;"><b>'$"Assigned User Groups"'</b></td><td><b>'$"Remove"'</b></td></tr>
+		echo '<table id="myTable2" class="tablesorter" style="text-align: left;" border="0" cellpadding="2" cellspacing="2"><thead><tr><th style="width: '$WIDTH7'px;"><b>'$"Assigned User Groups"'</b></th><th style="width: '$WIDTH8'px;"><b>'$"Remove"'</b></th></tr></thead><tbody>
 		'
 		for FILTERGROUPS in /etc/e2guardian/lists/filtergroups/$FILTERNAME/assigned_groups/*
 		do
@@ -647,10 +660,10 @@ source /etc/e2guardian/lists/filtergroups/$FILTERNAME/details
 
 echo '<form name="myform" action="e2g_filtergroups.cgi" method="post"><table class="'$TABLECLASS'" style="text-align: left;" border="0" cellpadding="2" cellspacing="2"><tbody>
 <tr><td style="width: 180px;"><b>'$"Name"'</b></td><td>'$FILTERNAME'</td></tr>
-<tr><td><b>'$"Description"'</b></td><td>'$FILTERDESC'</td></tr></tbody></table><br><br>'
+<tr><td><b>'$"Description"'</b></td><td>'$FILTERDESC'</td></tr></tbody></table><br>'
 
-echo '<table class="'$TABLECLASS'" style="text-align: left;" border="0" cellpadding="2" cellspacing="2">
-<tr><td style="width: 180px;"><b>'$"Filter Category"'</b></td><td><b>'$"Status"'</b></td></tr>'
+echo '<table id="myTable" class="tablesorter" style="text-align: left;" border="0" cellpadding="2" cellspacing="2"><thead>
+<tr><th style="width: '$WIDTH7'px;"><b>'$"Filter Category"'</b></th><th style="width: 60px;"><b>'$"Status"'</b></th><th></th></tr></thead><tbody>'
 
 #Show categories that are currently active
 for CATEGORIES in `grep ^".Include</etc/e2guardian/lists/$SEARCHTERM/" /etc/e2guardian/lists/filtergroups/$FILTERNAME/$FILENAME | sed "s/>//g" | sed "s/<//g"`
@@ -660,7 +673,7 @@ do
 	CATEGORYNAME="$CATEGORY"
 	[ $SUBCATEGORY != $FILTERTYPE ] && CATEGORYNAME="$CATEGORY/$SUBCATEGORY"
 
-	echo '<tr><td>'$CATEGORYNAME'</td><td><a class="info" href="javascript:void(0)"><input name="_ACTION_reallyeditfilterlists_FILTERNAME_'$FILTERNAME'_FILTERDATA_'$FILTERDATA'_FILTERDATA2_'$CATEGORYNAME'_FILTERDATA3_deactivate_" type="image" class="images" src="'$ICON3'" value=""><span>'$"Filter Category"' - '$CATEGORYNAME'<br>'$"Status"' - '$"denied"'<br><br>'$"Allow access for this filtering group?"'</span></a></td></tr>'
+	echo '<tr><td>'$CATEGORYNAME'</td><td>'$"denied"'</td><td><a class="info" href="javascript:void(0)"><input name="_ACTION_reallyeditfilterlists_FILTERNAME_'$FILTERNAME'_FILTERDATA_'$FILTERDATA'_FILTERDATA2_'$CATEGORYNAME'_FILTERDATA3_deactivate_" type="image" class="images" src="'$ICON3'" value=""><span>'$"Filter Category"' - '$CATEGORYNAME'<br>'$"Status"' - '$"denied"'<br><br>'$"Allow access for this filtering group?"'</span></a></td></tr>'
 done
 
 #Show inactive categories
@@ -671,7 +684,7 @@ do
 	CATEGORYNAME="$CATEGORY"
 	[ $SUBCATEGORY != $FILTERTYPE ] && CATEGORYNAME="$CATEGORY/$SUBCATEGORY"
 
-	echo '<tr><td>'$CATEGORYNAME'</td><td><a class="info" href="javascript:void(0)"><input name=\"_ACTION_reallyeditfilterlists_FILTERNAME_'$FILTERNAME'_FILTERDATA_'$FILTERDATA'_FILTERDATA2_'$CATEGORYNAME'_FILTERDATA3_activate_" type="image" class="images" src="'$ICON2'" value=""><span>'$"Filter Category"' - '$CATEGORYNAME'<br>'$"Status"' - '$"allowed"'<br><br>'$"Deny access for this filtering group?"'</span></a></td></tr>'
+	echo '<tr><td>'$CATEGORYNAME'</td><td>'$"allowed"'</td><td><a class="info" href="javascript:void(0)"><input name="_ACTION_reallyeditfilterlists_FILTERNAME_'$FILTERNAME'_FILTERDATA_'$FILTERDATA'_FILTERDATA2_'$CATEGORYNAME'_FILTERDATA3_activate_" type="image" class="images" src="'$ICON2'" value=""><span>'$"Filter Category"' - '$CATEGORYNAME'<br>'$"Status"' - '$"allowed"'<br><br>'$"Deny access for this filtering group?"'</span></a></td></tr>'
 done
 
 echo "</tbody></table></form>"
@@ -730,10 +743,10 @@ echo '<form name="myform" action="e2g_filtergroups.cgi" method="post"><table cla
 <tr><td><b>'$"Description"'</b></td><td>'$FILTERDESC'</td></tr></tbody></table><br>'
 
 #Show allowed extensions
-echo '<table class="'$TABLECLASS'" style="text-align: left;" border="0" cellpadding="2" cellspacing="2"><tbody>
-<tr><td style="width: '$WIDTH5'"px";"><b>'$"Extension"'</b></td>'
-[ $MOBILE = no ] && echo '<td style="width: '$WIDTH6'"px";"><b>'$"Description"'</b></td>'
-echo '<td><b>'$"Status"'</b></td></tr>'
+echo '<table id="myTable" class="tablesorter" style="text-align: left;" border="0" cellpadding="2" cellspacing="2"><thead>
+<tr><th style="width: '$WIDTH5'"px";"><b>'$"Extension"'</b></th>'
+[ $MOBILE = no ] && echo '<th style="width: '$WIDTH6'"px";"><b>'$"Description"'</b></th>'
+echo '<th style="width: 60px";"><b>'$"Status"'</b></th><th></th></tr></thead><tbody>'
 
 #Show denied extensions
 for EXTENSIONS in `grep ^"\." /etc/e2guardian/lists/filtergroups/$FILTERNAME/bannedextensionlist | sed "s/ /_/g"`
@@ -745,7 +758,7 @@ do
 	then
 	echo "<tr><td style=\"vertical-align:top\">$FILEEXTENSION</td>"
 	[ $MOBILE = no ] && echo "<td>$DESCRIPTION</td>"
-	echo '<td style="vertical-align:top"><a class="info" href="javascript:void(0)"><input name="_ACTION_modifybannedextensionlists_FILTERNAME_'$FILTERNAME'_FILTERDATA_'$FILEEXTENSION'_FILTERDATA2_deactivate_" type="image" class="images" src="'$ICON3'" value=""><span>'$"Extension"' - '$FILEEXTENSION'<br>'$"Status"' - '$"denied"'<br><br>'$"Allow access for this filtering group?"'</span></a></td></tr>'
+	echo '<td>'$"denied"'</td><td style="vertical-align:top"><a class="info" href="javascript:void(0)"><input name="_ACTION_modifybannedextensionlists_FILTERNAME_'$FILTERNAME'_FILTERDATA_'$FILEEXTENSION'_FILTERDATA2_deactivate_" type="image" class="images" src="'$ICON3'" value=""><span>'$"Extension"' - '$FILEEXTENSION'<br>'$"Status"' - '$"denied"'<br><br>'$"Allow access for this filtering group?"'</span></a></td></tr>'
 	fi
 done
 
@@ -759,7 +772,7 @@ do
 	then
 		echo "<tr><td style=\"vertical-align:top\">$FILEEXTENSION</td>"
 		[ $MOBILE = no ] && echo "<td>$DESCRIPTION</td>"
-		echo '<td style="vertical-align:top"><a class="info" href="javascript:void(0)"><input name="_ACTION_modifybannedextensionlists_FILTERNAME_'$FILTERNAME'_FILTERDATA_'$FILEEXTENSION'_FILTERDATA2_activate_" type="image" class="images" src="'$ICON2'" value=""><span>'$"Extension"' - '$FILEEXTENSION'<br>'$"Status"' - '$"allowed"'<br><br>'$"Deny access for this filtering group?"'</span></a></td></tr>'
+		echo '<td>'$"allowed"'</td><td style="vertical-align:top"><a class="info" href="javascript:void(0)"><input name="_ACTION_modifybannedextensionlists_FILTERNAME_'$FILTERNAME'_FILTERDATA_'$FILEEXTENSION'_FILTERDATA2_activate_" type="image" class="images" src="'$ICON2'" value=""><span>'$"Extension"' - '$FILEEXTENSION'<br>'$"Status"' - '$"allowed"'<br><br>'$"Deny access for this filtering group?"'</span></a></td></tr>'
 	fi
 done
 echo "</tbody></table></form>"
@@ -800,21 +813,21 @@ echo '<form name="myform" action="e2g_filtergroups.cgi" method="post"><table cla
 <tr><td style="width: 180px;"><b>'$"Name"'</b></td><td>'$FILTERNAME'</td></tr>
 <tr><td><b>'$"Description"'</b></td><td>'$FILTERDESC'</td></tr></tbody></table><br>'
 
-echo '<table class="'$TABLECLASS'" style="text-align: left;" border="0" cellpadding="2" cellspacing="2"><tbody>
-<tr><td style="width: 180px;"><b>'$"Mime Type"'</b></td><td><b>'$"Status"'</b></td></tr>'
+echo '<table id="myTable" class="tablesorter" style="text-align: left;" border="0" cellpadding="2" cellspacing="2"><thead>
+<tr><th style="width: '$WIDTH7'px;"><b>'$"Mime Type"'</b></th><th style="width: 60px;"><b>'$"Status"'</b></th><th></th></tr></thead><tbody>'
 
 
 
 #Show denied mimetypes
 for MIMETYPE in `grep -v ^"#" /etc/e2guardian/lists/filtergroups/"$FILTERNAME"/bannedmimetypelist | sed "s/#//g" | sed 1d | sort`
 do
-	[ ! -z "$MIMETYPE" ] && echo '<tr><td style="vertical-align:top">'$MIMETYPE'</td><td style="vertical-align:top"><a class="info" href="javascript:void(0)"><input name="_ACTION_modifybannedmimetypes_FILTERNAME_'$FILTERNAME'_FILTERDATA_'$MIMETYPE'_FILTERDATA2_deactivate_" type="image" class="images" src="'$ICON3'" value=\"\"><span>'$"Mime Type"' - '$MIMETYPE'<br>'$"Status"' - '$"denied"'<br><br>'$"Allow access for this filtering group?"'</span></a></td></tr>'
+	[ ! -z "$MIMETYPE" ] && echo '<tr><td style="vertical-align:top">'$MIMETYPE'</td><td>'$"denied"'</td><td style="vertical-align:top"><a class="info" href="javascript:void(0)"><input name="_ACTION_modifybannedmimetypes_FILTERNAME_'$FILTERNAME'_FILTERDATA_'$MIMETYPE'_FILTERDATA2_deactivate_" type="image" class="images" src="'$ICON3'" value=\"\"><span>'$"Mime Type"' - '$MIMETYPE'<br>'$"Status"' - '$"denied"'<br><br>'$"Allow access for this filtering group?"'</span></a></td></tr>'
 done
 
 #Show allowed mimetypes
 for MIMETYPE in `grep ^"#" /etc/e2guardian/lists/filtergroups/"$FILTERNAME"/bannedmimetypelist | sed "s/#//g" | sed 1d | sort`
 do
-	[ ! -z "$MIMETYPE" ] && echo '<tr><td style="vertical-align:top">'$MIMETYPE'</td><td style="vertical-align:top"><a class="info" href="javascript:void(0)"><input name="_ACTION_modifybannedmimetypes_FILTERNAME_'$FILTERNAME'_FILTERDATA_'$MIMETYPE'_FILTERDATA2_activate_" type="image" class="images" src="'$ICON2'" value=""><span>'$"Mime Type"' - '$MIMETYPE'<br>'$"Status"' - '$"allowed"'<br><br>'$"Deny access for this filtering group?"'</span>
+	[ ! -z "$MIMETYPE" ] && echo '<tr><td style="vertical-align:top">'$MIMETYPE'</td><td>'$"allowed"'</td><td style="vertical-align:top"><a class="info" href="javascript:void(0)"><input name="_ACTION_modifybannedmimetypes_FILTERNAME_'$FILTERNAME'_FILTERDATA_'$MIMETYPE'_FILTERDATA2_activate_" type="image" class="images" src="'$ICON2'" value=""><span>'$"Mime Type"' - '$MIMETYPE'<br>'$"Status"' - '$"allowed"'<br><br>'$"Deny access for this filtering group?"'</span>
 </a></td></tr>'
 done
 echo "</tbody></table></form>"
@@ -906,8 +919,8 @@ echo '<form name="myform" action="e2g_filtergroups.cgi" method="post">
 #Show lists of filter groups to add the site to
 for FILTERGROUPS in /etc/e2guardian/lists/filtergroups/*
 do
-FILTERGROUP=`basename $FILTERGROUPS`
-echo "$FILTERGROUP<input type=\"checkbox\" name=\"_FILTERDATA4_\" value=\"$FILTERGROUP\" checked>"
+	FILTERGROUP=`basename $FILTERGROUPS`
+	echo "$FILTERGROUP<input type=\"checkbox\" name=\"_FILTERDATA4_\" value=\"$FILTERGROUP\" checked>"
 done
 
 echo '</td></tr></tbody></table></form>
@@ -927,8 +940,8 @@ echo '</td></tr></tbody></table></form>
 <input type="hidden" name="_ACTION_" value="modifycustomsite">
 '
 
-echo '<table class="'$TABLECLASS'" style="text-align: left;" border="0" cellpadding="2" cellspacing="2"><tbody>
-<tr><td style="width: '$WIDTH3'px;"><b>'$"Site"'</b></td><td><b>'$"Remove"'</b></td></tr>'
+echo '<table id="myTable" class="tablesorter" style="text-align: left;" border="0" cellpadding="2" cellspacing="2"><thead>
+<tr><th style="width: '$WIDTH7'px;"><b>'$"Site"'</b></th><th style="width: '$WIDTH8'px;"><b>'$"Remove"'</b></th></tr></thead><tbody>'
 for SITE in `cat /etc/e2guardian/lists/filtergroups/$FILTERNAME/$CUSTOMFILE1 /etc/e2guardian/lists/filtergroups/$FILTERNAME/$CUSTOMFILE2 | sort | grep "$SEARCH"`
 do
 	echo '<tr><td>'$SITE'</td><td><a class="info" href="javascript:void(0)"><input name="_FILTERDATA2_'$SITE'_" type="image" class="images" src="'$ICON5'" value=""><span>'$"Delete"' '$SITE'</span></a></td></tr>'

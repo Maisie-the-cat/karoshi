@@ -42,6 +42,17 @@ body {
   text-decoration: none;
  }
 
+.simbutton:hover {
+  color: #FFFFFF;
+  background: #FF911D;
+  background-image: -webkit-linear-gradient(top, #FF911D, #CB7317);
+  background-image: -moz-linear-gradient(top, #FF911D, #CB7317);
+  background-image: -ms-linear-gradient(top, #FF911D, #CB7317);
+  background-image: -o-linear-gradient(top, #FF911D, #CB7317);
+  background-image: linear-gradient(to bottom, #FF911D, #CB7317);
+  text-decoration: none;
+}
+
 
 
 table.menu th, table.menu td {

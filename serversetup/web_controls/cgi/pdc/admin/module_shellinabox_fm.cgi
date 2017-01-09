@@ -47,7 +47,7 @@ echo '
 <!DOCTYPE html>
 <html>
 <head>
-  <title>'$"Setup Radius Server"'</title><meta http-equiv="REFRESH" content="'$TIMEOUT'; URL=/cgi-bin/admin/logout.cgi">
+  <title>'$"Setup Shell Access"'</title><meta http-equiv="REFRESH" content="'$TIMEOUT'; URL=/cgi-bin/admin/logout.cgi">
 <link rel="stylesheet" href="/css/'$STYLESHEET'?d='$VERSION'">
 <script src="/all/stuHover.js" type="text/javascript"></script>
 </head>
@@ -105,7 +105,7 @@ echo '
 <div class="sectiontitle">'$"Setup Shell Access"' - '$SERVERNAME'</div><br>
 <input name="_SERVERNAME_" value="'$SERVERNAME'" type="hidden">
 <b>'$"Description"'</b><br><br>
-'$"This will set up shell access via your Web Managmenet to you main server."'<br><br>
+'$"This will set up shell access via your Web Management to you main server."'<br><br>
 '
 
 if [ ! -z "$STATUSMSG" ]

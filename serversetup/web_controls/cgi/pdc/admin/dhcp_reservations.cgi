@@ -396,6 +396,7 @@ then
 fi
 }
 
+
 function add_reservation {
 if [ $ACTION = add ]
 then
@@ -422,7 +423,6 @@ echo '<input value="'$"Submit"'" class="button" type="submit"> <input value="'$"
 [ $ACTION = view ] && view_reservations
 [ $ACTION = add ] && add_reservation
 [ $ACTION = edit ] && add_reservation
-
 
 if [ $ACTION = reallyedit ] || [ $ACTION = reallydelete ] || [ $ACTION = delete ] || [ $ACTION = canceldelete ] || [ $ACTION = deleteall ] || [ $ACTION = clearall ]|| [ $ACTION = reallyadd ]
 then

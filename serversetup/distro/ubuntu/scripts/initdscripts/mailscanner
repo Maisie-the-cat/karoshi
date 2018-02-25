@@ -92,10 +92,10 @@ check_dir()
 user=$(echo $(awk -F= '/^Run As User/ {print $2; exit}' $CONFFILE))
 group=$(echo $(awk -F= '/^Run As Group/ {print $2; exit}' $CONFFILE))
 
-check_dir /var/spool/MailScanner       ${user:-mail} ${group:-mail}
-check_dir /var/lib/MailScanner         ${user:-mail} ${group:-mail}
-check_dir /var/run/MailScanner         ${user:-mail} ${group:-mail}
-check_dir /var/lock/subsys/MailScanner ${user:-mail} ${group:-mail}
+check_dir /var/spool/MailScanner       postfix postfix
+check_dir /var/lib/MailScanner         postfix postfix
+check_dir /var/run/MailScanner         postfix postfix
+check_dir /var/lock/subsys/MailScanner postfix postfix
 
 #
 # Function that starts the daemon/service
